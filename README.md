@@ -161,6 +161,16 @@ I am a Computer Science undergraduate focused on **full-stack product engineerin
   <img src="https://github-profile-summary-cards.vercel.app/api/cards/profile-details?username=Abhirajverma12&theme=tokyonight" alt="GitHub Profile Activity Summary" width="100%" />
 </p>
 
+<h3 align="center">Contribution Graph</h3>
+
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/Abhirajverma12/Abhirajverma12/output/github-contribution-grid-snake-dark.svg" />
+    <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/Abhirajverma12/Abhirajverma12/output/github-contribution-grid-snake.svg" />
+    <img alt="GitHub Contribution Grid Snake Animation" src="https://raw.githubusercontent.com/Abhirajverma12/Abhirajverma12/output/github-contribution-grid-snake-dark.svg" width="100%" />
+  </picture>
+</p>
+
 ---
 
 ## Coding Profiles &amp; Contact
