@@ -1,0 +1,350 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 360" width="1200" height="360" fill="none">
+  <defs>
+    <!-- Base dark background matching GitHub dark (#0d1117) -->
+    <linearGradient id="bgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#090D16" />
+      <stop offset="55%" stop-color="#0D1117" />
+      <stop offset="100%" stop-color="#0E1222" />
+    </linearGradient>
+
+    <!-- Subtle ambient aurora glows -->
+    <radialGradient id="glowRight" cx="78%" cy="46%" r="36%">
+      <stop offset="0%" stop-color="#7C3AED" stop-opacity="0.28" />
+      <stop offset="48%" stop-color="#2563EB" stop-opacity="0.12" />
+      <stop offset="100%" stop-color="#0D1117" stop-opacity="0" />
+    </radialGradient>
+
+    <radialGradient id="glowLeft" cx="18%" cy="22%" r="32%">
+      <stop offset="0%" stop-color="#0EA5E9" stop-opacity="0.14" />
+      <stop offset="65%" stop-color="#0D1117" stop-opacity="0" />
+    </radialGradient>
+
+    <!-- Border stroke gradient -->
+    <linearGradient id="frameBorder" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#38BDF8" stop-opacity="0.32" />
+      <stop offset="40%" stop-color="#30363D" stop-opacity="0.65" />
+      <stop offset="78%" stop-color="#7C3AED" stop-opacity="0.35" />
+      <stop offset="100%" stop-color="#38BDF8" stop-opacity="0.2" />
+    </linearGradient>
+
+    <!-- Name accent gradient -->
+    <linearGradient id="nameAccent" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#38BDF8">
+        <animate attributeName="stop-color" values="#38BDF8;#818CF8;#C084FC;#38BDF8" dur="7s" repeatCount="indefinite" />
+      </stop>
+      <stop offset="50%" stop-color="#818CF8">
+        <animate attributeName="stop-color" values="#818CF8;#C084FC;#38BDF8;#818CF8" dur="7s" repeatCount="indefinite" />
+      </stop>
+      <stop offset="100%" stop-color="#C084FC">
+        <animate attributeName="stop-color" values="#C084FC;#38BDF8;#818CF8;#C084FC" dur="7s" repeatCount="indefinite" />
+      </stop>
+    </linearGradient>
+
+    <!-- Isometric glass layer gradients -->
+    <linearGradient id="plateTop" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#A855F7" stop-opacity="0.34" />
+      <stop offset="100%" stop-color="#38BDF8" stop-opacity="0.16" />
+    </linearGradient>
+    <linearGradient id="plateMid" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#3B82F6" stop-opacity="0.26" />
+      <stop offset="100%" stop-color="#6366F1" stop-opacity="0.12" />
+    </linearGradient>
+    <linearGradient id="plateBot" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0EA5E9" stop-opacity="0.2" />
+      <stop offset="100%" stop-color="#1E293B" stop-opacity="0.55" />
+    </linearGradient>
+
+    <linearGradient id="edgeGlow" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#E0F2FE" stop-opacity="0.7" />
+      <stop offset="50%" stop-color="#818CF8" stop-opacity="0.5" />
+      <stop offset="100%" stop-color="#C084FC" stop-opacity="0.65" />
+    </linearGradient>
+
+    <linearGradient id="beamGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#C084FC" stop-opacity="0.75" />
+      <stop offset="50%" stop-color="#38BDF8" stop-opacity="0.35" />
+      <stop offset="100%" stop-color="#0EA5E9" stop-opacity="0.05" />
+    </linearGradient>
+
+    <!-- Dot grid pattern -->
+    <pattern id="dotGrid" width="28" height="28" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="2" r="1" fill="#64748B" opacity="0.2" />
+    </pattern>
+
+    <radialGradient id="dotMaskGrad" cx="52%" cy="50%" r="54%">
+      <stop offset="0%" stop-color="white" stop-opacity="0.9" />
+      <stop offset="70%" stop-color="white" stop-opacity="0.35" />
+      <stop offset="100%" stop-color="white" stop-opacity="0" />
+    </radialGradient>
+    <mask id="dotFade">
+      <rect x="0" y="0" width="1200" height="360" fill="url(#dotMaskGrad)" />
+    </mask>
+
+    <!-- Soft glow filter -->
+    <filter id="softGlow" x="-40%" y="-40%" width="180%" height="180%">
+      <feGaussianBlur stdDeviation="4" result="blur" />
+      <feMerge>
+        <feMergeNode in="blur" />
+        <feMergeNode in="SourceGraphic" />
+      </feMerge>
+    </filter>
+
+    <clipPath id="cardClip">
+      <rect x="1" y="1" width="1198" height="358" rx="18" />
+    </clipPath>
+
+    <!-- Orbit paths for data packets -->
+    <path id="orbitA" d="M 730 185 A 195 58 -14 1 0 1110 185 A 195 58 -14 1 0 730 185" />
+    <path id="orbitB" d="M 758 192 A 168 48 16 1 1 1086 192 A 168 48 16 1 1 758 192" />
+  </defs>
+
+  <style>
+    .title {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Inter", Roboto, Helvetica, Arial, sans-serif;
+      font-size: 56px;
+      font-weight: 800;
+      letter-spacing: -1.6px;
+    }
+    .mono {
+      font-family: ui-monospace, "SF Mono", "JetBrains Mono", Menlo, Consolas, monospace;
+    }
+    .pill-text {
+      font-family: ui-monospace, "SF Mono", "JetBrains Mono", Menlo, Consolas, monospace;
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 1.4px;
+      fill: #CBD5E1;
+    }
+    .meta {
+      font-family: ui-monospace, "SF Mono", "JetBrains Mono", Menlo, Consolas, monospace;
+      font-size: 11.5px;
+      letter-spacing: 1.3px;
+      fill: #64748B;
+    }
+    .layer-label {
+      font-family: ui-monospace, "SF Mono", "JetBrains Mono", Menlo, Consolas, monospace;
+      font-size: 9.5px;
+      font-weight: 700;
+      letter-spacing: 1.5px;
+    }
+    .glyph {
+      font-family: ui-monospace, "SF Mono", "JetBrains Mono", Menlo, Consolas, monospace;
+      font-size: 11px;
+      fill: #64748B;
+      opacity: 0.45;
+    }
+    .blink {
+      animation: cursorBlink 1.1s steps(1) infinite;
+    }
+    .pulseDot {
+      animation: dotPulse 2.4s ease-in-out infinite;
+    }
+    .stackFloat {
+      animation: floatY 6s ease-in-out infinite;
+      transform-origin: 920px 185px;
+    }
+    .glyphFloat1 {
+      animation: bobA 5.5s ease-in-out infinite;
+    }
+    .glyphFloat2 {
+      animation: bobB 7s ease-in-out infinite;
+    }
+    .cmd1 { animation: show1 12s infinite; }
+    .cmd2 { animation: show2 12s infinite; }
+    .cmd3 { animation: show3 12s infinite; }
+
+    @keyframes cursorBlink {
+      0%, 49% { opacity: 1; }
+      50%, 100% { opacity: 0; }
+    }
+    @keyframes dotPulse {
+      0%, 100% { opacity: 1; r: 3.5; }
+      50% { opacity: 0.45; r: 5.5; }
+    }
+    @keyframes floatY {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-7px); }
+    }
+    @keyframes bobA {
+      0%, 100% { transform: translateY(0px); opacity: 0.5; }
+      50% { transform: translateY(-6px); opacity: 0.85; }
+    }
+    @keyframes bobB {
+      0%, 100% { transform: translateY(0px); opacity: 0.35; }
+      50% { transform: translateY(6px); opacity: 0.72; }
+    }
+    @keyframes show1 {
+      0%, 28% { opacity: 1; }
+      33%, 95% { opacity: 0; }
+      100% { opacity: 1; }
+    }
+    @keyframes show2 {
+      0%, 30% { opacity: 0; }
+      35%, 62% { opacity: 1; }
+      67%, 100% { opacity: 0; }
+    }
+    @keyframes show3 {
+      0%, 64% { opacity: 0; }
+      69%, 95% { opacity: 1; }
+      100% { opacity: 0; }
+    }
+  </style>
+
+  <!-- Main clipped card -->
+  <g clip-path="url(#cardClip)">
+    <rect x="0" y="0" width="1200" height="360" fill="url(#bgGrad)" />
+    <rect x="0" y="0" width="1200" height="360" fill="url(#glowRight)" />
+    <rect x="0" y="0" width="1200" height="360" fill="url(#glowLeft)" />
+    <rect x="0" y="0" width="1200" height="360" fill="url(#dotGrid)" mask="url(#dotFade)" />
+
+    <!-- Subtle top sheen line -->
+    <line x1="120" y1="1.5" x2="640" y2="1.5" stroke="#38BDF8" stroke-opacity="0.35" stroke-width="1" />
+    <line x1="680" y1="358.5" x2="1080" y2="358.5" stroke="#A855F7" stroke-opacity="0.35" stroke-width="1" />
+
+    <!-- Soft vertical hairline divider -->
+    <line x1="652" y1="54" x2="652" y2="306" stroke="#1E293B" stroke-width="1" stroke-dasharray="3 5" opacity="0.7" />
+
+    <!-- Ambient engineering micro-glyphs -->
+    <text x="688" y="84" class="glyph glyphFloat1">O(log n)</text>
+    <text x="1096" y="86" class="glyph glyphFloat2">ws://</text>
+    <text x="688" y="294" class="glyph glyphFloat2">{ api }</text>
+    <text x="1096" y="288" class="glyph glyphFloat1">SQL</text>
+
+    <!-- LEFT SECTION: Identity + Live Terminal -->
+    <g transform="translate(64, 0)">
+      <!-- Status pill -->
+      <rect x="0" y="72" width="278" height="28" rx="14" fill="#111827" fill-opacity="0.88" stroke="#30363D" stroke-width="1" />
+      <circle cx="17" cy="86" r="3.5" fill="#22C55E" class="pulseDot" />
+      <text x="30" y="90" class="pill-text">PSIT KANPUR · B.TECH CSE '27</text>
+
+      <!-- Hero Name -->
+      <text x="0" y="166" class="title" fill="#F8FAFC">Abhiraj <tspan fill="url(#nameAccent)">Verma</tspan></text>
+
+      <!-- Short refined tagline -->
+      <text x="2" y="198" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, sans-serif" font-size="16" font-weight="400" fill="#94A3B8">
+        Full-Stack Engineer crafting scalable backends, real-time apps &amp; AI systems.
+      </text>
+
+      <!-- Smoked-glass terminal command strip -->
+      <rect x="0" y="222" width="526" height="44" rx="10" fill="#0F172A" fill-opacity="0.92" stroke="#1E293B" stroke-width="1.2" />
+      <rect x="0.6" y="222.6" width="524.8" height="1" rx="0.5" fill="#38BDF8" opacity="0.18" />
+
+      <!-- Window dots -->
+      <circle cx="18" cy="244" r="3.5" fill="#475569" opacity="0.65" />
+      <circle cx="31" cy="244" r="3.5" fill="#475569" opacity="0.45" />
+      <circle cx="44" cy="244" r="3.5" fill="#475569" opacity="0.3" />
+      <line x1="60" y1="234" x2="60" y2="254" stroke="#1E293B" stroke-width="1" />
+
+      <text x="74" y="248.5" class="mono" font-size="13" font-weight="600" fill="#38BDF8">$</text>
+
+      <!-- Cycling terminal commands -->
+      <g class="cmd1">
+        <text x="92" y="248.5" class="mono" font-size="13" fill="#E2E8F0">ship <tspan fill="#94A3B8">--stack=</tspan><tspan fill="#A78BFA">"react · node · nestjs · prisma"</tspan></text>
+      </g>
+      <g class="cmd2">
+        <text x="92" y="248.5" class="mono" font-size="13" fill="#E2E8F0">solve <tspan fill="#94A3B8">--dsa=</tspan><tspan fill="#38BDF8">"c++ · trees · graphs · dp"</tspan></text>
+      </g>
+      <g class="cmd3">
+        <text x="92" y="248.5" class="mono" font-size="13" fill="#E2E8F0">run <tspan fill="#94A3B8">--ai=</tspan><tspan fill="#34D399">"openai · groq · gemini · agents"</tspan></text>
+      </g>
+
+      <!-- Blinking cursor -->
+      <rect x="498" y="236" width="8" height="16" rx="1.5" fill="#A855F7" class="blink" />
+
+      <!-- Bottom metadata line -->
+      <text x="2" y="297" class="meta">
+        INDIA <tspan fill="#334155">·</tspan> BACKEND &amp; FULL-STACK <tspan fill="#334155">·</tspan> C++ &amp; DSA <tspan fill="#334155">·</tspan> OPEN TO 2027 SWE ROLES
+      </text>
+    </g>
+
+    <!-- RIGHT SECTION: Floating Isometric 3-Layer Systems Sculpture -->
+    <!-- Back orbit ellipse -->
+    <use href="#orbitA" stroke="#38BDF8" stroke-opacity="0.16" stroke-width="1" stroke-dasharray="4 6" fill="none" />
+    <use href="#orbitB" stroke="#A855F7" stroke-opacity="0.18" stroke-width="1" fill="none" />
+
+    <!-- Animated stack -->
+    <g class="stackFloat">
+      <!-- Ground soft shadow ellipse -->
+      <ellipse cx="920" cy="296" rx="112" ry="26" fill="#000000" opacity="0.55" />
+      <ellipse cx="920" cy="294" rx="78" ry="16" fill="#2563EB" opacity="0.14" />
+
+      <!-- Vertical data beams connecting the 3 layers -->
+      <line x1="920" y1="126" x2="920" y2="262" stroke="url(#beamGrad)" stroke-width="1.5" stroke-dasharray="3 4" />
+      <line x1="868" y1="146" x2="868" y2="246" stroke="#38BDF8" stroke-opacity="0.22" stroke-width="1" />
+      <line x1="972" y1="146" x2="972" y2="246" stroke="#C084FC" stroke-opacity="0.22" stroke-width="1" />
+
+      <!-- LAYER 3 (BOTTOM): DATA & QUEUES -->
+      <g>
+        <!-- Plate thickness -->
+        <path d="M 800 242 L 920 294 L 1040 242 L 1040 250 L 920 302 L 800 250 Z" fill="#0F172A" stroke="#1E3A8A" stroke-width="0.9" />
+        <!-- Plate surface -->
+        <polygon points="920,190 1040,242 920,294 800,242" fill="url(#plateBot)" stroke="#38BDF8" stroke-opacity="0.45" stroke-width="1.2" />
+        <!-- Subtle database grid marks -->
+        <polygon points="920,206 1002,242 920,278 838,242" fill="none" stroke="#38BDF8" stroke-opacity="0.18" stroke-width="0.8" />
+        <!-- Mini DB dots -->
+        <circle cx="888" cy="242" r="3" fill="#38BDF8" opacity="0.75" />
+        <circle cx="920" cy="256" r="3" fill="#60A5FA" opacity="0.75" />
+        <circle cx="952" cy="242" r="3" fill="#38BDF8" opacity="0.75" />
+        <circle cx="920" cy="228" r="3" fill="#818CF8" opacity="0.75" />
+        <text x="1054" y="246" class="layer-label" fill="#38BDF8" opacity="0.82">DATA · REDIS</text>
+      </g>
+
+      <!-- LAYER 2 (MIDDLE): API & REAL-TIME -->
+      <g>
+        <path d="M 800 184 L 920 236 L 1040 184 L 1040 192 L 920 244 L 800 192 Z" fill="#0F172A" stroke="#3730A3" stroke-width="0.9" />
+        <polygon points="920,132 1040,184 920,236 800,184" fill="url(#plateMid)" stroke="#818CF8" stroke-opacity="0.58" stroke-width="1.2" />
+        <!-- Internal topology lines -->
+        <polyline points="872,184 920,164 968,184 920,204 872,184" fill="none" stroke="#A5B4FC" stroke-opacity="0.4" stroke-width="1" />
+        <line x1="872" y1="184" x2="968" y2="184" stroke="#38BDF8" stroke-opacity="0.32" stroke-width="0.9" />
+        <circle cx="872" cy="184" r="4" fill="#38BDF8" />
+        <circle cx="920" cy="164" r="4" fill="#818CF8" />
+        <circle cx="968" cy="184" r="4" fill="#C084FC" />
+        <circle cx="920" cy="204" r="4" fill="#60A5FA" />
+        <text x="1054" y="188" class="layer-label" fill="#818CF8" opacity="0.9">API · SOCKETS</text>
+      </g>
+
+      <!-- LAYER 1 (TOP): AI & AGENTS -->
+      <g>
+        <path d="M 800 124 L 920 176 L 1040 124 L 1040 132 L 920 184 L 800 132 Z" fill="#13112B" stroke="#7C3AED" stroke-width="0.9" />
+        <polygon points="920,72 1040,124 920,176 800,124" fill="url(#plateTop)" stroke="url(#edgeGlow)" stroke-width="1.4" />
+        <!-- Glowing AI Prism Core sitting on top plate -->
+        <g filter="url(#softGlow)">
+          <polygon points="920,82 948,120 920,136 892,120" fill="#A855F7" fill-opacity="0.45" stroke="#E9D5FF" stroke-width="1" />
+          <polygon points="920,82 948,120 920,114" fill="#38BDF8" fill-opacity="0.55" />
+          <polygon points="920,82 892,120 920,114" fill="#C084FC" fill-opacity="0.65" />
+          <circle cx="920" cy="112" r="3" fill="#FFFFFF" />
+        </g>
+        <text x="1054" y="128" class="layer-label" fill="#C084FC" opacity="0.95">AI · AGENTS</text>
+      </g>
+
+      <!-- Vertical pulsing data packet orbs -->
+      <circle cx="868" cy="240" r="3" fill="#38BDF8" filter="url(#softGlow)">
+        <animate attributeName="cy" values="244;148;244" dur="3.6s" repeatCount="indefinite" />
+        <animate attributeName="opacity" values="0.2;1;0.2" dur="3.6s" repeatCount="indefinite" />
+      </circle>
+      <circle cx="972" cy="150" r="3" fill="#C084FC" filter="url(#softGlow)">
+        <animate attributeName="cy" values="148;244;148" dur="4.2s" repeatCount="indefinite" />
+        <animate attributeName="opacity" values="0.25;1;0.25" dur="4.2s" repeatCount="indefinite" />
+      </circle>
+      <circle cx="920" cy="180" r="3.5" fill="#F8FAFC" filter="url(#softGlow)">
+        <animate attributeName="cy" values="260;128;260" dur="3.1s" repeatCount="indefinite" />
+        <animate attributeName="opacity" values="0.1;0.95;0.1" dur="3.1s" repeatCount="indefinite" />
+      </circle>
+    </g>
+
+    <!-- Orbiting glowing satellites -->
+    <circle r="4" fill="#38BDF8" filter="url(#softGlow)">
+      <animateMotion dur="9s" repeatCount="indefinite">
+        <mpath href="#orbitA" />
+      </animateMotion>
+    </circle>
+    <circle r="3.2" fill="#C084FC" filter="url(#softGlow)">
+      <animateMotion dur="7s" repeatCount="indefinite">
+        <mpath href="#orbitB" />
+      </animateMotion>
+    </circle>
+  </g>
+
+  <!-- Crisp outer border -->
+  <rect x="0.75" y="0.75" width="1198.5" height="358.5" rx="18" fill="none" stroke="url(#frameBorder)" stroke-width="1.2" />
+</svg>

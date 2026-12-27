@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="assets/github-banner.png" alt="Abhiraj Verma — Full-Stack Developer, C++ & DSA, AI-Powered Applications" width="100%" />
+  <img src="assets/github-banner.svg" alt="Abhiraj Verma — Full-Stack Developer, C++ & DSA, AI-Powered Applications" width="100%" />
 </p>
 
 <h1 align="center">Abhiraj Verma</h1>
